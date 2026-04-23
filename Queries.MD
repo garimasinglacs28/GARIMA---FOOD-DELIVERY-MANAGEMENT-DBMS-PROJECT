@@ -146,3 +146,54 @@ FROM Orders O1
 JOIN Orders O2
 ON O1.Order_Date = O2.Order_Date
 AND O1.Order_ID < O2.Order_ID;
+
+19. Show menu items sorted by price (low to high)
+
+SELECT Item_Name, Price
+FROM Menu_Item
+ORDER BY Price ASC;
+
+ 20. Find the highest order amount
+
+SELECT MAX(Total_Amount) AS Highest_Order_Amount
+FROM Orders;
+
+21 Find the average order value
+
+SELECT AVG(Total_Amount) AS Average_Order_Value
+FROM Orders;
+
+22. Display restaurant name along with its menu items
+
+SELECT R.Name AS Restaurant_Name,
+       M.Item_Name,
+       M.Price
+FROM Restaurant R
+JOIN Menu_Item M
+ON R.Restaurant_ID = M.Restaurant_ID;
+
+ 23. Find the customer who placed the highest number of orders
+
+SELECT C.Name, COUNT(O.Order_ID) AS Total_Orders
+FROM Customer C
+JOIN Orders O
+ON C.Customer_ID = O.Customer_ID
+GROUP BY C.Name
+ORDER BY Total_Orders DESC
+LIMIT 1;
+
+24. Show top 5 highest priced menu items
+
+
+SELECT Item_Name, Price
+FROM Menu_Item
+ORDER BY Price DESC
+LIMIT 5;
+
+ 25. Find customers who have placed more than 3 orders
+
+
+SELECT Customer_ID, COUNT(Order_ID) AS Total_Orders
+FROM Orders
+GROUP BY Customer_ID
+HAVING COUNT(Order_ID) > 3;
